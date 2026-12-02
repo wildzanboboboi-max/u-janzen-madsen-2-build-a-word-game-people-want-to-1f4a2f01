@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEWORDS: Letters on the Water</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="waves" aria-hidden="true"><div class="wave wave-a"></div><div class="wave wave-b"></div><div class="wave wave-c"></div></div>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box harbor-box">
+        <div class="hud-label">HARBOR</div>
+        <div class="hud-harbor" id="hud-harbor">Calm Cove</div>
+      </div>
+      <div class="hud-box score-box">
+        <div class="hud-label">SCORE <span id="hud-score">0</span> / <span id="hud-target">300</span></div>
+        <div class="progress"><div class="progress-fill" id="hud-progress"></div></div>
+      </div>
+      <div class="hud-box timer-box">
+        <div class="hud-label">TIME</div>
+        <div class="hud-timer" id="hud-timer">1:30</div>
+      </div>
+      <div class="hud-box combo-box">
+        <div class="hud-label">COMBO</div>
+        <div class="hud-combo"><span id="hud-combo-mult">x1</span> <span class="pips" id="hud-pips"></span></div>
+      </div>
+      <div class="hud-buttons">
+        <button class="icon-btn" id="btn-help" title="How to play">?</button>
+        <button class="icon-btn wide" id="btn-mute">SOUND ON</button>
+      </div>
+    </header>
+
+    <div class="play-layout">
+      <div class="board-column">
+        <div class="board-wrap" id="board-wrap">
+          <div class="board" id="board"></div>
+          <div class="popup-layer" id="popup-layer"></div>
+        </div>
+        <div class="word-bar" id="word-bar">
+          <div class="word-letters" id="word-letters"><span class="word-placeholder">Pick letters to forge a word</span></div>
+          <div class="word-preview" id="word-preview"></div>
+          <button class="forge-btn" id="btn-forge">FORGE</button>
+          <button class="clear-btn" id="btn-clear">CLEAR</button>
+        </div>
+        <div class="message-line" id="message-line">Forge words before the tide takes your letters!</div>
+        <div class="mini-rules">Click or type letters &middot; 3+ letters &middot; Enter = FORGE &middot; gold pearls score x3 &middot; the bottom row sinks when the tide bar empties</div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel tide-panel">
+          <div class="panel-title">THE TIDE</div>
+          <div class="tide-track"><div class="tide-fill" id="tide-fill"></div></div>
+          <div class="tide-note" id="tide-note">Bottom row sinks in <b id="tide-seconds">14</b>s</div>
+        </div>
+        <div class="panel log-panel">
+          <div class="panel-title">FORGED WORDS</div>
+          <ul class="word-log" id="word-log"></ul>
+        </div>
+        <div class="panel score-panel">
+          <div class="panel-title">SCORING</div>
+          <div class="score-table">
+            <div><span>3 letters</span><b>x1</b></div>
+            <div><span>4 letters</span><b>x1.5</b></div>
+            <div><span>5 letters</span><b>x2</b></div>
+            <div><span>6 letters</span><b>x3</b></div>
+            <div><span>7+ letters</span><b>x5</b></div>
+            <div class="pearl-row"><span>Gold pearl letter</span><b>x3</b></div>
+            <div><span>Combo 2 / 3 / 4+</span><b>x1.5 / x2 / x3</b></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ TITLE / HOW TO PLAY ============ -->
+  <section id="screen-title" class="screen">
+    <div class="title-inner">
+      <h1 class="logo">TIDE<span class="logo-accent">WORDS</span></h1>
+      <div class="tagline">Letters on the Water &mdash; forge words before the tide takes them</div>
+      <div class="sample-tiles" id="sample-tiles"></div>
+      <div class="howto-panels" id="howto-panels">
+        <div class="howto-panel twist">
+          <h2>THE TWIST</h2>
+          <p>Letter tiles float on the sea in a 5&times;4 grid. A <b>tide timer</b> keeps sinking the <b>bottom row</b> and washing fresh letters in on top &mdash; your letters are temporary, so plan fast!</p>
+          <p><b>Gold pearl tiles</b> score <b>x3</b> for their letter. A shimmer warns you 3 seconds before a row sinks.</p>
+        </div>
+        <div class="howto-panel">
+          <h2>HOW TO FORGE</h2>
+          <p><b>Click tiles</b> or <b>type letters</b> to build a word of <b>3+ letters</b>. Each tile can be used once per word.</p>
+          <p>Press <b>FORGE</b> (or <b>Enter</b>) to submit. The word bar glows <b>green</b> with your exact score when your word is real. <b>Backspace</b> removes a letter, <b>Esc</b> clears.</p>
+          <p>Reach the harbor target in <b>90 seconds</b>. Three harbors: Calm Cove 300, Brisk Bay 650, Storm Reef 1100 &mdash; the tide gets faster each time!</p>
+        </div>
+        <div class="howto-panel">
+          <h2>SCORING</h2>
+          <div class="score-table big">
+            <div><span>Word length 3 / 4 / 5 / 6 / 7+</span><b>x1 / x1.5 / x2 / x3 / x5</b></div>
+            <div class="pearl-row"><span>Gold pearl letter</span><b>x3 value</b></div>
+            <div><span>Combo streak 2 / 3 / 4+</span><b>x1.5 / x2 / x3</b></div>
+            <div><span>Rare letters J Q X Z K</span><b>8&ndash;10 pts</b></div>
+          </div>
+          <p>Every forged word grows your <b>combo streak</b>. A bad forge resets it &mdash; and each word counts once per round.</p>
+        </div>
+      </div>
+      <button class="start-btn" id="btn-start">SET SAIL &mdash; START</button>
+      <div class="title-foot">90 seconds per harbor &middot; keyboard and mouse both work &middot; sound on for plucks and chimes</div>
+    </div>
+  </section>
+
+  <!-- ============ HOW-TO MODAL (pause) ============ -->
+  <section id="screen-howto" class="screen overlay hidden">
+    <div class="modal-card">
+      <h2 class="modal-title">HOW TO PLAY</h2>
+      <div id="howto-modal-panels"></div>
+      <button class="start-btn" id="btn-resume">BACK TO THE WATER</button>
+    </div>
+  </section>
+
+  <!-- ============ HARBOR COMPLETE BANNER ============ -->
+  <section id="screen-banner" class="screen overlay hidden">
+    <div class="banner-card">
+      <div class="banner-kicker">HARBOR CLEAR!</div>
+      <h2 class="banner-title" id="banner-title">Calm Cove</h2>
+      <div class="banner-score" id="banner-score">Score 342</div>
+      <p class="banner-note" id="banner-note">The tide quickens. Next harbor: Brisk Bay.</p>
+      <button class="start-btn" id="btn-next-harbor">SAIL ON</button>
+    </div>
+  </section>
+
+  <!-- ============ RETRY ============ -->
+  <section id="screen-retry" class="screen overlay hidden">
+    <div class="banner-card">
+      <div class="banner-kicker sunk">THE TIDE WON THIS ROUND</div>
+      <h2 class="banner-title" id="retry-title">Calm Cove</h2>
+      <div class="banner-score" id="retry-score">Score 210 / 300</div>
+      <p class="banner-note">Forge longer words and chase the gold pearls &mdash; combos multiply everything.</p>
+      <div class="button-row">
+        <button class="start-btn" id="btn-retry">RETRY HARBOR</button>
+        <button class="clear-btn big" id="btn-retry-title">BACK TO TITLE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VICTORY ============ -->
+  <section id="screen-victory" class="screen overlay hidden">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="banner-card victory-card">
+      <div class="banner-kicker">ALL THREE HARBORS CLEARED!</div>
+      <h2 class="banner-title">MASTER OF THE TIDE</h2>
+      <div class="grade-badge" id="victory-grade">S</div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-value" id="stat-total">0</div><div class="stat-label">TOTAL SCORE</div></div>
+        <div class="stat"><div class="stat-value" id="stat-words">0</div><div class="stat-label">WORDS FORGED</div></div>
+        <div class="stat"><div class="stat-value" id="stat-best">—</div><div class="stat-label">BEST WORD</div></div>
+        <div class="stat"><div class="stat-value" id="stat-longest">—</div><div class="stat-label">LONGEST WORD</div></div>
+        <div class="stat"><div class="stat-value" id="stat-accuracy">0%</div><div class="stat-label">ACCURACY</div></div>
+        <div class="stat"><div class="stat-value" id="stat-grade">S</div><div class="stat-label">GRADE</div></div>
+      </div>
+      <div class="button-row">
+        <button class="start-btn" id="btn-again">PLAY AGAIN</button>
+        <button class="clear-btn big" id="btn-victory-title">BACK TO TITLE</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
